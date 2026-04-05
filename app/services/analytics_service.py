@@ -10,22 +10,32 @@ class AnalyticsService:
     @staticmethod
     def get_summary(db: Session):
         """Get overall financial summary"""
-        total_income = RecordRepository.get_total_income(db)
-        total_expense = RecordRepository.get_total_expense(db)
-        balance = total_income - total_expense
+        try:
+            total_income = RecordRepository.get_total_income(db)
+            total_expense = RecordRepository.get_total_expense(db)
+            balance = total_income - total_expense
 
-        return {
-            'total_income': total_income,
-            'total_expense': total_expense,
-            'balance': balance
-        }
+            return {
+                'total_income': total_income,
+                'total_expense': total_expense,
+                'balance': balance
+            }
+        except ValueError as e:
+            raise ValueError(f"Error calculating summary: {str(e)}")
 
     @staticmethod
     def get_category_wise_summary(db: Session):
         """Get category-wise financial summary"""
-        return RecordRepository.get_category_wise_summary(db)
+        try:
+            return RecordRepository.get_category_wise_summary(db)
+        except ValueError as e:
+            raise ValueError(f"Error calculating category summary: {str(e)}")
 
     @staticmethod
     def get_monthly_summary(db: Session):
         """Get monthly financial summary"""
-        return RecordRepository.get_monthly_summary(db)
+        try:
+            return RecordRepository.get_monthly_summary(db)
+        except ValueError as e:
+            raise ValueError(f"Error calculating monthly summary: {str(e)}")
+
